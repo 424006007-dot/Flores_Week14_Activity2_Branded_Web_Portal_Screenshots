@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Welcome to the Lounge</h1>
+    <p class="lead">A quiet corner for members to read, play, talk, and plan the next gathering.</p>
+    <p><a class="button" href="{% url 'events' %}">See upcoming events</a></p>
+  </section>
+
+  <section aria-labelledby="inside-heading">
+    <h2 id="inside-heading">What&rsquo;s inside</h2>
+    <ul class="feature-list">
+      <li>
+        <h3>Reading nook</h3>
+        <p>Shelves of member-donated books and a lamp for every chair.</p>
+      </li>
+      <li>
+        <h3>Game table</h3>
+        <p>Chess, cards, and board games, ready whenever you are.</p>
+      </li>
+      <li>
+        <h3>Garden terrace</h3>
+        <p>Open-air seating for weekend potlucks and slow afternoons.</p>
+      </li>
+    </ul>
+  </section>
+{% endblock %}

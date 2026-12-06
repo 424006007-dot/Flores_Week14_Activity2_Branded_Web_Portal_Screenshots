@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Events{% endblock %}
+
+{% block content %}
+  <h1>Upcoming events</h1>
+  <p class="lead">All events are free for members. Doors open 30 minutes early.</p>
+
+  <div class="table-scroll">
+    <table>
+      <caption>Events scheduled for January</caption>
+      <thead>
+        <tr>
+          <th scope="col">Date</th>
+          <th scope="col">Event</th>
+          <th scope="col">Time</th>
+          <th scope="col">Room</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for event in upcoming %}
+        <tr>
+          <th scope="row">{{ event.date }}</th>
+          <td>{{ event.name }}</td>
+          <td>{{ event.time }}</td>
+          <td>{{ event.room }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

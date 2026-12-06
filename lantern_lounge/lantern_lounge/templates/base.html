@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Home{% endblock %} | The Lantern Lounge</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="{% url 'home' %}">The Lantern Lounge</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="{% url 'home' %}"
+                 {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="{% url 'about' %}"
+                 {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>About</a></li>
+          <li><a href="{% url 'events' %}"
+                 {% if request.resolver_match.url_name == 'events' %}aria-current="page"{% endif %}>Events</a></li>
+          <li><a href="{% url 'contact' %}"
+                 {% if request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %}>Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 The Lantern Lounge &middot; A members&rsquo; portal built with Django templates.</p>
+    </div>
+  </footer>
+</body>
+</html>
